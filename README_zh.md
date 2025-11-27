@@ -1,24 +1,136 @@
-# 自动化测试框架使用介绍
+# OpenHarmony自动化测试框架文档与示例 (arkXtest Corpus)
 
-## 简介
- OpenHarmony自动化测试框架代码部件仓arkxtest，包含单元测试框架(JsUnit)、Ui测试框架(UiTest)和白盒性能测试框架（PerfTest）。
+## 仓库说明
 
- 单元测试框架(JsUnit)提供单元测试用例执行能力，提供用例编写基础接口，生成对应报告，用于测试系统或应用接口。
+本仓库是 OpenHarmony 自动化测试框架 **arkXtest** 的文档、示例和语料库。包含测试框架的使用指南、API文档、最佳实践示例等内容，帮助开发者快速上手和正确使用测试框架。
 
- Ui测试框架(UiTest)通过简洁易用的API提供查找和操作界面控件能力，支持用户开发基于界面操作的自动化测试脚本。
+> **注意**：本仓库主要包含文档和接口定义，完整的框架源码实现请参考 [OpenHarmony官方仓库](https://gitee.com/openharmony/testfwk_arkxtest)。
 
- PerfTest提供基于代码段的白盒性能测试能力，支持采集指定代码段执行期间或指定场景发生时的性能数据。
+## 框架简介
 
-## 目录
+**arkXtest** 是 OpenHarmony 的自动化测试框架，包含以下核心组件：
+
+- **单元测试框架 (JsUnit)**: 提供单元测试用例执行能力，支持断言、Mock、数据驱动等功能
+- **UI测试框架 (UiTest)**: 提供UI控件查找和操作能力，支持界面自动化测试
+- **性能测试框架 (PerfTest)**: 提供白盒性能测试能力，支持性能数据采集
+- **Mock框架 (Hamock)**: 提供函数级Mock能力，支持测试隔离
+
+## 目录结构
 
 ```
-arkxtest 
-  |-----jsunit  单元测试框架
-  |-----UiTest  Ui测试框架
-  |-----perftest  白盒性能测试框架
+arkuixtest_corpus/
+  ├── docs/                          # 文档目录
+  │   ├── utguide/                   # 单元测试指南
+  │   │   ├── unittest-guidelines.md # 单元测试使用指南
+  │   │   ├── abilities/             # 能力说明文档
+  │   │   └── examples/              # 示例代码
+  │   ├── uiTest-apis/               # UI测试API文档
+  │   │   ├── Driver.md              # Driver类API文档
+  │   │   ├── Component.md           # Component类API文档
+  │   │   ├── On.md                  # On类API文档
+  │   │   └── ...
+  │   ├── arkts_syntax_rules/        # ArkTS语法规则
+  │   │   ├── arkts-more-cases.md    # ArkTS更多案例
+  │   │   └── typescript-to-arkts-migration-guide.md
+  │   └── uitest-guidelines.md       # UI测试指南
+  ├── jsunit/                        # JsUnit接口定义
+  │   ├── index.d.ts                 # TypeScript类型定义
+  │   └── README.md                  # JsUnit说明文档
+  ├── hamock/                        # Hamock Mock框架
+  │   ├── index.d.ts                 # TypeScript类型定义
+  │   └── README.md                  # Hamock说明文档
+  ├── acl/                           # 访问控制列表
+  ├── README_zh.md                   # 中文说明文档（本文件）
+  └── README_en.md                   # 英文说明文档
 ```
+
 ## 约束限制
+
 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+
+## 快速开始
+
+### 查看文档
+
+- **单元测试**: 查看 [docs/utguide/unittest-guidelines.md](./docs/utguide/unittest-guidelines.md)
+- **UI测试**: 查看 [docs/uitest-guidelines.md](./docs/uitest-guidelines.md)
+- **UI测试API**: 查看 [docs/uiTest-apis/](./docs/uiTest-apis/) 目录下的各API文档
+- **ArkTS语法**: 查看 [docs/arkts_syntax_rules/](./docs/arkts_syntax_rules/) 目录
+
+### 安装依赖
+
+在项目中使用测试框架，需要在 `oh-package.json5` 中添加依赖：
+
+```json
+{
+  "dependencies": {
+    "@ohos/hypium": "^1.0.0"
+  }
+}
+```
+
+然后执行：
+```bash
+ohpm install
+```
+
+### 创建测试用例
+
+```typescript
+import { describe, it, expect } from '@ohos/hypium';
+
+export default function abilityTest() {
+  describe('测试套件名称', () => {
+    it('测试用例名称', 0, async () => {
+      // 测试代码
+      expect(true).assertTrue();
+    })
+  })
+}
+```
+
+## 主要文档索引
+
+### 单元测试文档
+- [单元测试使用指南](./docs/utguide/unittest-guidelines.md) - 完整的单元测试使用说明
+- [JsUnit README](./jsunit/README.md) - JsUnit框架说明
+
+### UI测试文档
+- [UI测试指南](./docs/uitest-guidelines.md) - UI测试完整指南
+- [Driver API](./docs/uiTest-apis/Driver.md) - UI测试入口类
+- [Component API](./docs/uiTest-apis/Component.md) - UI组件操作类
+- [On API](./docs/uiTest-apis/On.md) - 组件查找条件类
+
+### ArkTS开发文档
+- [ArkTS更多案例](./docs/arkts_syntax_rules/arkts-more-cases.md) - ArkTS语法案例集
+- [TypeScript迁移指南](./docs/arkts_syntax_rules/typescript-to-arkts-migration-guide.md) - TS到ArkTS的迁移指南
+
+### Mock框架文档
+- [Hamock README](./hamock/README.md) - Hamock Mock框架说明
+
+## 贡献指南
+
+欢迎为本仓库贡献文档、示例和改进建议！
+
+### 贡献方式
+1. Fork本仓库
+2. 创建您的特性分支
+3. 提交您的改动
+4. 推送到分支
+5. 创建Pull Request
+
+## 许可证
+
+本项目采用 [Apache License 2.0](./LICENSE) 许可证。
+
+## 相关链接
+
+- [OpenHarmony官网](https://www.openharmony.cn/)
+- [OpenHarmony文档中心](https://docs.openharmony.cn/)
+- [arkXtest源码仓库](https://gitee.com/openharmony/testfwk_arkxtest)
+- [DevEco Studio](https://developer.harmonyos.com/cn/develop/deveco-studio/)
+
+---
 
 ## 单元测试框架功能特性
 
@@ -475,134 +587,6 @@ export default function callBackTestTest() {
           done()
         }
       })
-    })
-  })
-}
-```
-
-#### SysTestKit的公共能力
-
-| No. | API                | 功能说明              |
-|:----| :------------------|-------------------|
-| 1   | getDescribeName        | 获取当前测试用例所属的测试套名称。 |
-| 2   | getItName        | 获取当初测试用例名称。       |
-| 3   | getItAttribute        | 获取当初测试用例等级。       |
-| 4   | actionStart        | 添加用例执行过程打印自定义日志。  |
-| 5   | actionEnd        | 添加用例执行过程打印自定义日志。  |
-| 6   | existKeyword        | 检测hilog日志中是否打印，仅支持检测单行日志。 |
-| 7 | clearLog | 清理被测样机的hilog缓存。 |
-
-##### 获取当前测试用例所属的测试套名称
-
-示例代码：
-```javascript
-import { describe, it, expect, SysTestKit } from '@ohos/hypium';
-import hilog from '@ohos.hilog';
-const domain = 0;
-const tag = 'SysTestKitTest'
-export default function abilityTest() {
-  describe('SysTestKitTest', () => {
-
-    it("testGetDescribeName", 0, () => {
-      hilog.debug(domain, tag, `testGetDescribeName start`);
-      const describeName = SysTestKit.getDescribeName();
-      hilog.debug(domain, tag, `testGetDescribeName describeName, ${describeName}`);
-      expect(describeName).assertEqual('SysTestKitTest');
-      hilog.debug(domain, tag, `testGetDescribeName end`);
-    })
-  })
-}
-```
-
-##### 获取当初测试用例名称
-
-示例代码：
-```javascript
-import { describe, it, expect, SysTestKit } from '@ohos/hypium';
-import hilog from '@ohos.hilog';
-const domain = 0;
-const tag = 'SysTestKitTest'
-export default function abilityTest() {
-  describe('SysTestKitTest', () => {
-
-    it("testGetItName", 0, () => {
-      hilog.debug(domain, tag, `testGetDescribeName start`);
-      const itName = SysTestKit.getItName();
-      hilog.debug(domain, tag, `testGetDescribeName itName, ${itName}`);
-      expect(itName).assertEqual('testGetItName');
-      hilog.debug(domain, tag, `testGetDescribeName end`);
-    })
-  })
-}
-```
-
-##### 获取当初测试用例级别
-
-示例代码：
-```javascript
-import { describe, it, expect, SysTestKit, TestType, Level, Size } from '@ohos/hypium';
-import hilog from '@ohos.hilog';
-const domain = 0;
-const tag = 'SysTestKitTest'
-export default function abilityTest() {
-  describe('SysTestKitTest', () => {
-
-    it("testGetItAttribute", TestType.FUNCTION | Size.SMALLTEST | Level.LEVEL0, () => {
-      hilog.debug(domain, tag, `testGetItAttribute start`);
-      const testType: TestType | Size | Level = SysTestKit.getItAttribute();
-      hilog.debug(domain, tag, `testGetDescribeName testType, ${ testType }`);
-      expect(testType).assertEqual(TestType.FUNCTION | Size.SMALLTEST | Level.LEVEL0);
-      hilog.debug(domain, tag, `testGetItAttribute end`);
-    })
-  })
-}
-```
-
-##### 添加自定义打印日志。
-
-示例代码：
-```javascript
-import { describe, it, expect, SysTestKit, TestType, Level, Size } from '@ohos/hypium';
-import hilog from '@ohos.hilog';
-const domain = 0;
-const tag = 'SysTestKitTest'
-export default function abilityTest() {
-  describe('SysTestKitTest', () => {
-
-    it("testActionStart", TestType.FUNCTION | Size.SMALLTEST | Level.LEVEL0, () => {
-      hilog.debug(domain, tag, `testActionStart start `);
-      SysTestKit.actionStart('testActionStart 自定义日志 ');
-      SysTestKit.actionEnd('testActionStart end 自定义日志 ');
-      hilog.debug(domain, tag, `testActionStart end`);
-    })
-  })
-}
-```
-
-##### 检测hilog日志中是否打印。
-
-示例代码：
-```javascript
-import { describe, it, expect, SysTestKit, TestType, Level, Size } from '@ohos/hypium';
-import hilog from '@ohos.hilog';
-const domain = 0;
-const tag = 'SysTestKitTest'
-
-function logTest() {
-  hilog.info(domain, 'test', `logTest called selfTest`);
-}
-
-export default function abilityTest() {
-  describe('SysTestKitTest', () => {
-
-    it("testExistKeyword", TestType.FUNCTION | Size.SMALLTEST | Level.LEVEL0, async () => {
-      await SysTestKit.clearLog();
-      hilog.debug(domain, tag, `testExistKeyword start `);
-      logTest();
-      const isCalled = await SysTestKit.existKeyword('logTest');
-      hilog.debug(domain, tag, `testExistKeyword isCalled, ${isCalled} `);
-      expect(isCalled).assertTrue();
-      hilog.debug(domain, tag, `testExistKeyword end`);
     })
   })
 }
@@ -2174,8 +2158,6 @@ hdc shell chmod +x /system/bin/uitest
 | 5.1.1.2 | uitest dumpLayout 能力增强<br /> -w：仅获取指定window id的应用窗口。<br/> -b ：仅获取指定bundleName的应用窗口。<br/> -m ：是否进行窗口合并。不使用该选项时默认进行窗口合并。 |
 | 6.0.1.0 | 1、inputText支持追加输入和指定通过剪贴板粘贴输入。  <br/>2、开放鼠标原子事件。  <br/>3、新增模拟手表表冠旋转。  <br/>4、支持触控屏/鼠标注入长按操作和拖拽操作时指定长按时间。 |
 
-
-## 白盒性能测试框架功能特性
 
 白盒性能测试框架PerfTest提供白盒性能测试能力，供开发者在测试场景使用，支持对指定代码段或指定场景的性能数据测试，支持自动化执行测试代码段，并采集耗时、CPU、内存、时延、帧率等性能数据。
 

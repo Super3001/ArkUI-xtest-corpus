@@ -1,21 +1,138 @@
-# arkXtest
+# OpenHarmony Automated Test Framework Documentation & Corpus (arkXtest)
 
-## Introduction
-arkXtest, the automated test framework of OpenHarmony, consists of the JS unit test framework (JsUnit) and UI test framework (UiTest).
+[中文版](./README_zh.md)
 
-JsUnit provides APIs for writing test cases for system or application interfaces, executing unit test cases, and generating test reports.
+## Repository Overview
 
-UiTest provides simple and easy-to-use APIs for locating and operating UI components, helping users to develop automatic test scripts based on UI operations.
+This repository contains documentation, examples, and corpus for OpenHarmony's automated test framework **arkXtest**. It includes usage guides, API documentation, best practices, and examples to help developers quickly get started with the testing framework.
+
+> **Note**: This repository primarily contains documentation and interface definitions. For complete framework source code, please refer to the [Official OpenHarmony Repository](https://gitee.com/openharmony/testfwk_arkxtest).
+
+## Framework Introduction
+
+**arkXtest** is OpenHarmony's automated test framework, consisting of the following core components:
+
+- **Unit Test Framework (JsUnit)**: Provides unit test case execution capabilities with assertion, mocking, and data-driven testing support
+- **UI Test Framework (UiTest)**: Provides UI component locating and operation capabilities for UI automation testing
+- **Performance Test Framework (PerfTest)**: Provides white-box performance testing capabilities with performance data collection
+- **Mock Framework (Hamock)**: Provides function-level mocking capabilities for test isolation
 
 ## Directory Structure
 
 ```
-arkXtest 
-  |-----jsunit  Unit test framework
-  |-----uitest UI test framework
+arkuixtest_corpus/
+  ├── docs/                          # Documentation directory
+  │   ├── utguide/                   # Unit test guide
+  │   │   ├── unittest-guidelines.md # Unit test usage guide
+  │   │   ├── abilities/             # Capability documentation
+  │   │   └── examples/              # Example code
+  │   ├── uiTest-apis/               # UI test API documentation
+  │   │   ├── Driver.md              # Driver class API documentation
+  │   │   ├── Component.md           # Component class API documentation
+  │   │   ├── On.md                  # On class API documentation
+  │   │   └── ...
+  │   ├── arkts_syntax_rules/        # ArkTS syntax rules
+  │   │   ├── arkts-more-cases.md    # More ArkTS cases
+  │   │   └── typescript-to-arkts-migration-guide.md
+  │   └── uitest-guidelines.md       # UI test guidelines
+  ├── jsunit/                        # JsUnit interface definitions
+  │   ├── index.d.ts                 # TypeScript type definitions
+  │   └── README.md                  # JsUnit documentation
+  ├── hamock/                        # Hamock mock framework
+  │   ├── index.d.ts                 # TypeScript type definitions
+  │   └── README.md                  # Hamock documentation
+  ├── acl/                           # Access Control List
+  ├── README_zh.md                   # Chinese documentation
+  └── README_en.md                   # English documentation (this file)
 ```
+
 ## Constraints
+
 The initial APIs of this module are supported since API version 8. Newly added APIs will be marked with a superscript to indicate their earliest API version.
+
+## Getting Started
+
+### View Documentation
+
+- **Unit Testing**: See [docs/utguide/unittest-guidelines.md](./docs/utguide/unittest-guidelines.md)
+- **UI Testing**: See [docs/uitest-guidelines.md](./docs/uitest-guidelines.md)
+- **UI Test APIs**: See API documents in [docs/uiTest-apis/](./docs/uiTest-apis/) directory
+- **ArkTS Syntax**: See documents in [docs/arkts_syntax_rules/](./docs/arkts_syntax_rules/) directory
+
+### Installation
+
+To use the test framework in your project, add the dependency in `oh-package.json5`:
+
+```json
+{
+  "dependencies": {
+    "@ohos/hypium": "^1.0.0"
+  }
+}
+```
+
+Then run:
+```bash
+ohpm install
+```
+
+### Create Test Cases
+
+```typescript
+import { describe, it, expect } from '@ohos/hypium';
+
+export default function abilityTest() {
+  describe('Test Suite Name', () => {
+    it('Test Case Name', 0, async () => {
+      // Test code
+      expect(true).assertTrue();
+    })
+  })
+}
+```
+
+## Documentation Index
+
+### Unit Testing Documentation
+- [Unit Test Guidelines](./docs/utguide/unittest-guidelines.md) - Complete unit testing guide
+- [JsUnit README](./jsunit/README.md) - JsUnit framework documentation
+
+### UI Testing Documentation
+- [UI Test Guidelines](./docs/uitest-guidelines.md) - Complete UI testing guide
+- [Driver API](./docs/uiTest-apis/Driver.md) - UI test entry class
+- [Component API](./docs/uiTest-apis/Component.md) - UI component operation class
+- [On API](./docs/uiTest-apis/On.md) - Component search criteria class
+
+### ArkTS Development Documentation
+- [More ArkTS Cases](./docs/arkts_syntax_rules/arkts-more-cases.md) - ArkTS syntax case collection
+- [TypeScript Migration Guide](./docs/arkts_syntax_rules/typescript-to-arkts-migration-guide.md) - TS to ArkTS migration guide
+
+### Mock Framework Documentation
+- [Hamock README](./hamock/README.md) - Hamock mock framework documentation
+
+## Contributing
+
+Contributions to documentation, examples, and improvements are welcome!
+
+### How to Contribute
+1. Fork this repository
+2. Create your feature branch
+3. Commit your changes
+4. Push to the branch
+5. Create a Pull Request
+
+## License
+
+This project is licensed under [Apache License 2.0](./LICENSE).
+
+## Related Links
+
+- [OpenHarmony Official Website](https://www.openharmony.cn/)
+- [OpenHarmony Documentation Center](https://docs.openharmony.cn/)
+- [arkXtest Source Repository](https://gitee.com/openharmony/testfwk_arkxtest)
+- [DevEco Studio](https://developer.harmonyos.com/en/develop/deveco-studio/)
+
+---
 
 ## JsUnit Features
 
@@ -927,151 +1044,6 @@ export default async function abilityTest() {
 
 For details about the APIs of `UiDriver`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiDriver](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#uidriver).
 
-### Using By
-
-UiTest provides a wide range of UI component feature description APIs in the `By` class to filter and match components. The APIs provided by `By` exhibit the following features:
-
-- Allow one or more attributes as the match conditions. For example, you can specify both the text and id attributes to find a component.
-- Provide a variety of match patterns (`EQUALS`, `CONTAINS`, `STARTS_WITH`, and `ENDS_WITH`) for component attributes.
-- Support relative positioning for components. APIs such as `isBefore` and `isAfter` can be used to specify the features of adjacent components to assist positioning.
-
-| No.  | API                                | Description                                        |
-| ---- | ---------------------------------- | ------------------------------------------------ |
-| 1    | id(i:number):By                    | Specifies the component ID.                                    |
-| 2    | text(t:string, p?:MatchPattern):By | Specifies the component text. You can specify the match pattern.                  |
-| 3    | type(t:string)):By                 | Specifies the component type.                                  |
-| 4    | enabled(e:bool):By                 | Specifies the component state, which can be enabled or disabled.                              |
-| 5    | clickable(c:bool):By               | Specifies the clickable status of the component.                            |
-| 6    | focused(f:bool):By                 | Specifies the focused status of the component.                              |
-| 7    | scrollable(s:bool):By              | Specifies the scrollable status of the component.                            |
-| 8    | selected(s:bool):By                | Specifies the selected status of the component.                              |
-| 9    | isBefore(b:By):By                  | Specifies the attributes of the component that locates before the target component.|
-| 10   | isAfter(b:By):By                   | Specifies the attributes of the component that locates after the target component.|
-
-The `text` attribute supports match patterns `MatchPattern.EQUALS`, `MatchPattern.CONTAINS`, `MatchPattern.STARTS_WITH`, and `MatchPattern.ENDS_WITH`. The default match pattern is `MatchPattern.EQUALS`.
-
-For details about the APIs of `By`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [By](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#by).
-
-#### Absolute Positioning of a Component
-
-Example 1: Search for component `Id_button`.
-
-```javascript
-let button = await driver.findComponent(BY.id(Id_button))
-```
-
- Example 2: Search for component `Id_button` in the `enabled` state. Use this API when the component cannot be located based on a single attribute.
-
-```javascript
-let button = await driver.findComponent(BY.id(Id_button).enabled(true))
-```
-
-Use `By.id(x).enabled(y)` to specify multiple attributes of the target component.
-
-Example 3: Search for the component whose text contains `hello`. Use this API when the component attribute values cannot be completely determined.
-
-```javascript
-let txt = await driver.findComponent(BY.text("hello", MatchPattern.CONTAINS))
-```
-
-`By.text()` passes the second parameter `MatchPattern.CONTAINS` to specify the matching rule. The default rule is `MatchPattern.EQUALS`, that is, the text attribute of the target component must be equal to the specified value.
-
-####  Relative Positioning of a Component
-
-Example 1: Search for the switch component `ResourceTable.Id_switch` following the text component `Item3_3`.
-
-```javascript
-let switch = await driver.findComponent(BY.id(Id_switch).isAfter(BY.text("Item3_3")))
-```
-
-Use `By.isAfter` to specify the attributes of the feature component located before the target component for relative positioning. Generally, a feature component is a component that has a globally unique feature (for example, a unique ID or a unique text).
-
-Similarly, you can use `By.isBefore` to specify the attributes of the feature component located after the target component to implement relative positioning.
-
-### Using UiComponent
-
-The `UiComponent` class represents a UI component, which can be located by using `UiDriver.findComponent(by)`. It provides APIs for obtaining component attributes, clicking a component, scrolling to search for a component, and text injection.
-
-`UiComponent` provides the following APIs:
-
-| No.  | API                               | Description                                      |
-| ---- | --------------------------------- | ---------------------------------------------- |
-| 1    | click():Promise<void>             | Clicks the component.                                  |
-| 2    | inputText(t:string):Promise<void> | Inputs text into the component. This API is applicable to text box components.          |
-| 3    | scrollSearch(s:By):Promise<bool>  | Scrolls on this component to search for the target component. This API is applicable to the **List** components.|
-| 4    | getText():Promise<string>         | Obtains the component text.                                |
-| 5    | getId():Promise<number>           | Obtains the component ID.                                  |
-| 6    | getType():Promise<string>         | Obtains the component type.                                |
-| 7    | isEnabled():Promise<bool>         | Obtains the component state, which can be enabled or disabled.                            |
-
-For details about the APIs of `UiComponent`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiComponent](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#uicomponent).
-
-Example 1: Click a component.
-
-```javascript
-let button = await driver.findComponent(BY.id(Id_button))
-await button.click()
-```
-
-Example 2: After obtaining component attributes, use **assert()** to make assertion.
-
-```javascript
-let component = await driver.findComponent(BY.id(Id_title))
-expect(component !== null).assertTrue()
-```
-
-Example 3: Scroll on the **List** component to locate the child component with text `Item3_3`.
-
-```javascript
-let list = await driver.findComponent(BY.id(Id_list))
-let found = await list.scrollSearch(BY.text("Item3_3"))
-expect(found).assertTrue()
-```
-
-Example 4: Input text in a text box.
-
-```javascript
-let editText = await driver.findComponent(BY.type('InputText'))
-await editText.inputText("user_name")
-```
-### Using UiWindow
-
-The `UiWindow` class represents a UI window, which can be located by using `UiDriver.findWindow(by)`. You can use the instance provided by this class to obtain window attributes, drag a window, and adjust the window size.
-
-`UiWindow` provides the following APIs:
-
-| No.  | API                                                          | Description                                          |
-| ---- | ------------------------------------------------------------ | -------------------------------------------------- |
-| 1    | getBundleName(): Promise<string>                             | Obtains the bundle name of the window.                            |
-| 2    | getTitle(): Promise<string>                                  | Obtains the window title.                                |
-| 3    | focus(): Promise<bool>                                       | Gives focus to the current window.                            |
-| 4    | moveTo(x: number, y: number): Promise<bool>;                 | Moves the current window to the specified position. This API is applicable to the windows that can be moved.|
-| 5    | resize(wide: number, height: number, direction: ResizeDirection): Promise<bool> | Adjusts the window size. This API is applicable to the windows that can be resized.        |
-| 6    | split(): Promise<bool>                                       | Splits the current window. This API is applicable to the windows that support split-screen mode.  |
-| 7    | close(): Promise<bool>                                       | Closes the current window.                                    |
-
-For details about the APIs of `UiWindow`, see [@ohos.uitest.d.ts](https://gitee.com/openharmony/interface_sdk-js/blob/master/api/@ohos.UiTest.d.ts) and [UiWindow](https://gitee.com/openharmony/docs/blob/master/en/application-dev/reference/apis/js-apis-uitest.md#uiwindow9).
-
-Example 1: Obtain the window attributes.
-
-```javascript
-let window = await driver.findWindow({actived: true})
-let bundelName = await window.getBundleName()
-```
-
-Example 2: Move the window.
-
-```javascript
-let window = await driver.findWindow({actived: true})
-await window.moveTo(500,500)
-```
-
-Example 3: Close the window.
-
-```javascript
-let window = await driver.findWindow({actived: true})
-await window.close()
-```
 
 ### How to Use
 
